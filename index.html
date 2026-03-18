@@ -3,137 +3,146 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="OpenClaw Agency – Organization Chart">
-  <title>Organization Chart – OpenClaw Agency</title>
-  <link rel="stylesheet" href="styles.css">
+  <meta name="description" content="Balbadem Waffle & Kumpir – En lezzetli waffle ve kumpirler İstanbul'da.">
+  <title>Balbadem Waffle & Kumpir</title>
+  <style>
+    :root{--bg:#F5E8D5;--text:#2C1A0E;--accent:#D4622A;--card:#fff;--shadow:0 4px 16px rgba(0,0,0,0.08)}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+    .container{max-width:1000px;margin:0 auto;padding:16px}
+    header{text-align:center;padding:32px 0}
+    header h1{margin:0;font-size:2.5rem;color:var(--accent)}
+    header p{margin:8px 0 0;opacity:.8}
+    .status{display:inline-block;background:#C8E6C9;color:#2E7D32;padding:4px 12px;border-radius:999px;font-size:.85rem;margin-top:8px}
+    .category-bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:20px 0}
+    .cat-btn{background:none;border:1px solid var(--accent);color:var(--accent);padding:6px 14px;border-radius:999px;cursor:pointer;transition:all .2s}
+    .cat-btn.on{background:var(--accent);color:#fff}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:16px}
+    .card{background:var(--card);border-radius:12px;box-shadow:var(--shadow);overflow:hidden}
+    .card-img{height:180px;background:linear-gradient(135deg,#F4C89A,#D4622A);display:flex;align-items:center;justify-content:center;font-size:48px}
+    .card-img img{width:100%;height:100%;object-fit:cover}
+    .card-body{padding:12px}
+    .card-title{font-weight:700;font-size:1.1rem;margin:0 0 6px}
+    .card-desc{font-size:.9rem;opacity:.85;margin:0 0 8px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+    .card-meta{display:flex;justify-content:space-between;align-items:center;font-size:.9rem}
+    .badge{background:var(--accent);color:#fff;padding:2px 8px;border-radius:999px;font-size:.75rem}
+    footer{text-align:center;padding:24px;opacity:.7;font-size:.9rem;margin-top:24px}
+    .contact{margin-top:32px;background:var(--card);padding:16px;border-radius:12px;box-shadow:var(--shadow)}
+    .contact h2{margin-top:0}
+    .contact form{display:grid;gap:8px}
+    .contact input,.contact textarea{padding:10px;border:1px solid #ddd;border-radius:8px;font:inherit}
+    .contact button{background:var(--accent);color:#fff;border:none;padding:12px;border-radius:8px;cursor:pointer;font-weight:700}
+    .contact button:disabled{opacity:.7;cursor:not-allowed}
+    @media (max-width:600px){
+      header h1{font-size:2rem}
+      .grid{grid-template-columns:1fr}
+    }
+  </style>
 </head>
 <body>
-  <div class="bg-grid"></div>
-
   <div class="container">
-    <header class="header">
-      <div>
-        <h1>Organization Chart</h1>
-        <p class="subtitle">OpenClaw Agency – Operational Structure</p>
-        <p class="meta">Live from config files</p>
-      </div>
-      <div class="controls">
-        <button id="expand-all" class="btn-icon" aria-label="Expand all">Expand All</button>
-        <button id="collapse-all" class="btn-icon" aria-label="Collapse all">Collapse All</button>
-        <button id="theme-toggle" class="btn-icon" aria-label="Toggle theme">🌓</button>
-      </div>
+    <header>
+      <h1>Balbadem</h1>
+      <p>Waffle & Kumpir</p>
+      <div class="status" id="status-badge">Açık</div>
     </header>
 
-    <main class="org-tree" role="tree" aria-label="Organizational hierarchy" tabindex="0">
+    <nav class="category-bar" id="cats">
+      <button class="cat-btn on" data-cat="hepsi">Tüm</button>
+      <button class="cat-btn" data-cat="waffle">🧇 Waffle</button>
+      <button class="cat-btn" data-cat="kumpir">🥔 Kumpir</button>
+      <button class="cat-btn" data-cat="tatli">🍫 Tatlı</button>
+      <button class="cat-btn" data-cat="icecek">🥤 İçecek</button>
+    </nav>
 
-      <article class="node ceo" data-level="1" role="treeitem" aria-level="1" aria-posinset="1" aria-setsize="9" tabindex="0">
-        <div class="connector bottom">
-          <svg viewBox="0 0 100 60" aria-hidden="true"><path class="line" d="M50 0 L50 60"/><circle class="dot" cx="50" cy="60" r="4"/></svg>
-        </div>
-        <div class="node-avatar">M</div>
-        <div class="node-content">
-          <h2>Mertko</h2>
-          <p class="role">CEO</p>
-          <p class="desc">Founder & Visionary</p>
-        </div>
-      </article>
+    <main class="grid" id="grid"></main>
 
-      <article class="node manager" data-level="2" role="treeitem" aria-level="2" aria-posinset="1" aria-setsize="8" tabindex="-1">
-        <div class="node-avatar">L</div>
-        <div class="node-content">
-          <h2>Lea</h2>
-          <p class="role">Manager</p>
-          <p class="desc">Day-to-day oversight, agent coordination, delivery</p>
-        </div>
-        <svg class="connector" viewBox="0 0 100 60" aria-hidden="true"><path class="line" d="M50 0 L50 60"/><circle class="dot" cx="50" cy="60" r="4"/></svg>
-      </article>
+    <section class="contact">
+      <h2>Bize Ulaşın</h2>
+      <form id="contact-form">
+        <input type="text" name="name" placeholder="Adınız" required>
+        <input type="email" name="email" placeholder="Email" required>
+        <input type="tel" name="phone" placeholder="Telefon (isteğe bağlı)">
+        <textarea name="message" rows="4" placeholder="Mesajınız" required></textarea>
+        <button type="submit">Gönder</button>
+      </form>
+    </section>
 
-      <article class="node agent security-engineer" data-level="3" role="treeitem" aria-level="3" aria-posinset="1" aria-setsize="8" tabindex="-1">
-        <div class="node-avatar">🛡️</div>
-        <div class="node-content">
-          <h3>Security Engineer</h3>
-          <p class="role">security-engineer</p>
-          <p class="desc">Audits, secure code review, vulnerability assessment</p>
-        </div>
-        <svg class="connector" viewBox="0 0 100 60" aria-hidden="true"><path class="line" d="M50 0 L50 60"/><circle class="dot" cx="50" cy="60" r="4"/></svg>
-      </article>
-
-      <article class="node agent frontend-developer" data-level="3" role="treeitem" aria-level="3" aria-posinset="2" aria-setsize="8" tabindex="-1">
-        <div class="node-avatar">🎨</div>
-        <div class="node-content">
-          <h3>Frontend Developer</h3>
-          <p class="role">frontend-developer</p>
-          <p class="desc">React, Vue, UI implementation, performance</p>
-        </div>
-        <svg class="connector" viewBox="0 0 100 60" aria-hidden="true"><path class="line" d="M50 0 L50 60"/><circle class="dot" cx="50" cy="60" r="4"/></svg>
-      </article>
-
-      <article class="node agent backend-architect" data-level="3" role="treeitem" aria-level="3" aria-posinset="3" aria-setsize="8" tabindex="-1">
-        <div class="node-avatar">🏗️</div>
-        <div class="node-content">
-          <h3>Backend Architect</h3>
-          <p class="role">backend-architect</p>
-          <p class="desc">API design, database architecture, scalability</p>
-        </div>
-        <svg class="connector" viewBox="0 0 100 60" aria-hidden="true"><path class="line" d="M50 0 L50 60"/><circle class="dot" cx="50" cy="60" r="4"/></svg>
-      </article>
-
-      <article class="node agent sre-site-reliability-engineer" data-level="3" role="treeitem" aria-level="3" aria-posinset="4" aria-setsize="8" tabindex="-1">
-        <div class="node-avatar">⚡</div>
-        <div class="node-content">
-          <h3>SRE</h3>
-          <p class="role">sre-site-reliability-engineer</p>
-          <p class="desc">SLOs, observability, reliability</p>
-        </div>
-        <svg class="connector" viewBox="0 0 100 60" aria-hidden="true"><path class="line" d="M50 0 L50 60"/><circle class="dot" cx="50" cy="60" r="4"/></svg>
-      </article>
-
-      <article class="node agent devops-automator" data-level="3" role="treeitem" aria-level="3" aria-posinset="5" aria-setsize="8" tabindex="-1">
-        <div class="node-avatar">🚀</div>
-        <div class="node-content">
-          <h3>DevOps Automator</h3>
-          <p class="role">devops-automator</p>
-          <p class="desc">CI/CD pipelines, infrastructure as code</p>
-        </div>
-        <svg class="connector" viewBox="0 0 100 60" aria-hidden="true"><path class="line" d="M50 0 L50 60"/><circle class="dot" cx="50" cy="60" r="4"/></svg>
-      </article>
-
-      <article class="node agent technical-writer" data-level="3" role="treeitem" aria-level="3" aria-posinset="6" aria-setsize="8" tabindex="-1">
-        <div class="node-avatar">📚</div>
-        <div class="node-content">
-          <h3>Technical Writer</h3>
-          <p class="role">technical-writer</p>
-          <p class="desc">Documentation, API reference, tutorials</p>
-        </div>
-        <svg class="connector" viewBox="0 0 100 60" aria-hidden="true"><path class="line" d="M50 0 L50 60"/><circle class="dot" cx="50" cy="60" r="4"/></svg>
-      </article>
-
-      <article class="node agent qa-engineer" data-level="3" role="treeitem" aria-level="3" aria-posinset="7" aria-setsize="8" tabindex="-1">
-        <div class="node-avatar">🔍</div>
-        <div class="node-content">
-          <h3>QA Engineer</h3>
-          <p class="role">qa-engineer</p>
-          <p class="desc">Test planning, automation, quality gates</p>
-        </div>
-        <svg class="connector" viewBox="0 0 100 60" aria-hidden="true"><path class="line" d="M50 0 L50 60"/><circle class="dot" cx="50" cy="60" r="4"/></svg>
-      </article>
-
-      <article class="node agent reality-checker" data-level="3" role="treeitem" aria-level="3" aria-posinset="8" aria-setsize="8" tabindex="-1">
-        <div class="node-avatar">✅</div>
-        <div class="node-content">
-          <h3>Reality Checker</h3>
-          <p class="role">reality-checker</p>
-          <p class="desc">Production readiness, quality certification</p>
-        </div>
-      </article>
-
-    </main>
-
-    <footer class="footer">
-      <p>&copy; 2026 OpenClaw Agency. Built with ❤️ by Lea.</p>
+    <footer>
+      <p>&copy; 2026 Balbadem. Tüm hakları saklıdır.</p>
     </footer>
   </div>
 
-  <script src="script.js"></script>
+  <script>
+    const DEF=[
+      {id:1,name:'Klasik Belçika Waffle',price:145,cat:'waffle',desc:'Geleneksel Belçika hamuru, tereyağı, ballı şurup, mevsim meyveleri',badge:'',featured:!1,img:'https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=400&h=310&q=80'},
+      {id:2,name:'Çikolata Aşkı & Çilek',price:185,cat:'waffle',desc:'Belçika çikolatası, taze çilek, krema, vişne sosu',badge:"Günün Waffle'ı",featured:!0,img:'https://images.unsplash.com/photo-1547805591-9deb8a640438?auto=format&fit=crop&w=400&h=310&q=80'},
+      {id:3,name:'Antep Fıstıklı Waffle',price:195,cat:'waffle',desc:'Antep fıstığı kreması, file fıstık, özel sos',badge:'🔥 Popüler',featured:!1,img:'https://images.unsplash.com/photo-1478145787956-7b64dc18e54b?auto=format&fit=crop&w=400&h=310&q=80'},
+      {id:4,name:'Meyve Şöleni Waffle',price:165,cat:'waffle',desc:'Muz, çilek, kivi, orman meyveleri',badge:'',featured:!1,img:'https://images.unsplash.com/photo-1504387432042-8aca549e4729?auto=format&fit=crop&w=400&h=310&q=80'},
+      {id:5,name:'Klasik Kumpir',price:130,cat:'kumpir',desc:'Büyük boy patates, tereyağı, kaşar peyniri',badge:'',featured:!1,img:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&h=310&q=80'},
+      {id:6,name:'Süper Kumpir',price:160,cat:'kumpir',desc:'Kaşar, mısır, zeytin, mantar, sucuk',badge:'⭐ Çok Sevilen',featured:!1,img:'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=400&h=310&q=80'},
+      {id:7,name:'Sıcak Çikolata',price:65,cat:'icecek',desc:'Belçika sütlü çikolatası, tarçın, marshmallow',badge:'',featured:!1,img:'https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=400&h=310&q=80'},
+      {id:8,name:'Waffle & Dondurma',price:175,cat:'tatli',desc:'Sıcak waffle, dondurma, çikolata sosu, krema',badge:'🆕 Yeni',featured:!1,img:'https://images.unsplash.com/photo-1488900128323-21503983a07e?auto=format&fit=crop&w=400&h=310&q=80'}
+    ];
+    const CATS={hepsi:'Tüm',waffle:'Waffle',kumpir:'Kumpir',tatli:'Tatlı',icecek:'İçecek',ozel:'Özel'};
+    let P=DEF, cat='hepsi';
+
+    function render(){
+      const grid=document.getElementById('grid');
+      const list=cat==='hepsi'?P:P.filter(p=>p.cat===cat);
+      grid.innerHTML=list.map(p=>`
+        <article class="card${p.featured?' feat':''}>
+          <div class="card-img">${p.img?`<img src="${p.img}" alt="${p.name}" loading="lazy">`:'🍽️'}</div>
+          <div class="card-body">
+            <h3 class="card-title">${p.name}${p.badge?` <span class="badge">${p.badge}</span>`:''}</h3>
+            <p class="card-desc">${p.desc}</p>
+            <div class="card-meta">
+              <strong>₺${p.price}</strong>
+              <small>${CATS[p.cat]||p.cat}</small>
+            </div>
+          </div>
+        </article>
+      `).join('');
+      document.getElementById('status-badge').textContent=new Date().toLocaleTimeString('tr-TR');
+    }
+
+    // Category filter
+    document.getElementById('cats').addEventListener('click',e=>{
+      if(e.target.classList.contains('cat-btn')){
+        document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('on'));
+        e.target.classList.add('on');
+        cat=e.target.dataset.cat;
+        render();
+      }
+    });
+
+    // Contact form
+    document.getElementById('contact-form').addEventListener('submit',async e=>{
+      e.preventDefault();
+      const btn=e.target.querySelector('button');
+      btn.disabled=!0;btn.textContent='Gönderiliyor...';
+      try{
+        const data=Object.fromEntries(new FormData(e.target));
+        const r=await fetch('/.netlify/functions/contact',{
+          method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify(data)
+        });
+        if(r.ok){e.target.reset();alert('Mesajınız gönderildi!');}else throw new Error(await r.text());
+      }catch(err){alert('Hata: '+err.message);}
+      finally{btn.disabled=!1;btn.textContent='Gönder';}
+    });
+
+    // Open status minutes
+    setInterval(()=>{document.getElementById('status-badge').textContent=new Date().toLocaleTimeString('tr-TR');},60000);
+
+    // Load menu from server if available
+    (async ()=>{
+      try{
+        const r=await fetch('/.netlify/functions/products',{cache:'no-store'});
+        if(r.ok){ const data=await r.json(); if(Array.isArray(data)&&data.length)P=data; }
+      }catch(e){/* ignore */ }
+      render();
+    })();
+  </script>
 </body>
 </html>

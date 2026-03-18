@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Balbadem – Yönetim Paneli</title>
+  <style>
+    body{font-family:system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;background:#F5E8D5;color:#2C1A0E;margin:0;padding:0}
+    .header{background:linear-gradient(135deg,#8B5A2B,#D4622A);color:white;padding:16px;display:flex;justify-content:space-between;align-items:center}
+    .header h1{margin:0;font-size:20px}
+    .controls button{background:white;border:none;padding:6px 10px;border-radius:4px;cursor:pointer;margin-left:6px}
+    .shell{margin:16px;padding:16px;background:white;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.1)}
+    .login{max-width:360px;margin:80px auto;padding:24px;background:white;border-radius:12px;box-shadow:0 4px 16px rgba(0,0,0,0.15)}
+    .login input{width:100%;padding:10px;margin:6px 0 12px;border:1px solid #ccc;border-radius:6px}
+    .login button{width:100%;padding:10px;background:#D4622A;color:white;border:none;border-radius:6px;font-weight:700;cursor:pointer}
+    .atabs{display:flex;gap:8px;margin:12px 0 16px;border-bottom:1px solid #eee;padding-bottom:8px}
+    .atab{background:none;border:none;padding:8px 12px;cursor:pointer;font-weight:600;color:#666;border-radius:4px}
+    .atab.on{background:#8B5A2B;color:white}
+    .abody{display:none}
+    .abody.on{display:block}
+    .astats{display:flex;gap:16px;margin-bottom:16px}
+    .astat{flex:1;background:#F5E8D5;padding:12px;border-radius:8px;text-align:center}
+    .astat-n{font-size:24px;font-weight:700}
+    .astat-l{font-size:12px;color:#666}
+    .asec{margin-top:12px}
+    .asec-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+    .btn-add{background:#D4622A;color:white;border:none;padding:6px 12px;border-radius:6px;cursor:pointer}
+    .aitem{display:flex;gap:8px;padding:8px;background:#F5E8D5;border-radius:6px;margin-bottom:8px;align-items:center}
+    .aitem input{flex:1;padding:6px;border:1px solid #ddd;border-radius:4px}
+    .aitem button{margin-left:4px;background:none;border:none;cursor:pointer;font-size:16px}
+    .aitem.dragging{opacity:.5}
+    .aitem.drag-over{border:2px dashed #8B5A2B}
+    .aacts{display:flex;gap:4px}
+    .ibtn.e{color:#1565C0}
+    .ibtn.d{color:#C62828}
+    .save-bar{position:sticky;bottom:0;background:#333;color:white;padding:12px;display:flex;justify-content:space-between;align-items:center}
+    .save-bar.hidden{display:none}
+    .btn-save,.btn-cancel{border:none;padding:10px 16px;border-radius:6px;cursor:pointer;font-weight:700;color:white;margin-left:8px}
+    .btn-save{background:#5A8A5A}
+    .btn-cancel{background:#999}
+    .toast{position:fixed;bottom:16px;right:16px;background:#333;color:white;padding:12px 16px;border-radius:8px;display:none}
+    .overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;justify-content:center;align-items:center}
+    .overlay.open{display:flex}
+    .modal{background:white;padding:20px;border-radius:12px;width:90%;max-width:500px;max-height:90vh;overflow:auto}
+    .modal h3{margin-top:0}
+    .fl{display:block;margin-bottom:6px;font-weight:600}
+    .fg{margin-bottom:12px}
+    .fi{width:100%;padding:8px;border:1px solid #ccc;border-radius:6px}
+    .iup{display:flex;align-items:center;gap:8px;padding:10px;border:1px dashed #aaa;border-radius:8px;cursor:pointer;justify-content:center}
+    .iup-ico{font-size:24px}
+    .btn-gen{background:#8B5A2B;color:white;border:none;padding:8px 12px;border-radius:6px;cursor:pointer}
+    .btn-p{background:#5A8A5A;color:white;border:none;padding:10px 16px;border-radius:6px;font-weight:700;cursor:pointer;margin-top:12px;width:100%}
+    .prof-sec{display:flex;flex-direction:column;gap:12px}
+    .prof-t{font-weight:700;margin-bottom:8px}
+    .prof-row{display:flex;gap:12px;align-items:flex-start}
+    .prof-img{width:80px;height:80px;object-fit:cover;border-radius:8px;background:#eee}
+    .qrsec{display:flex;flex-direction:column;gap:12px}
+    .qr-inp{width:100%;padding:10px;border:1px solid #ccc;border-radius:8px}
+    .qr-url-r{display:flex;gap:8px}
+    #qrbox{margin-top:8px}
+    .hidden{display:none!important}
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Balbadem Yönetim</h1>
+    <div class="controls">
+      <button onclick="backToSite()">← Site</button>
+      <button onclick="doLogout()">Çıkış</button>
+    </div>
+  </div>
+
+  <div class="shell" id="shell" style="display:none">
+    <div class="atabs">
+      <button class="atab on" onclick="atab('p',this)">🧇 Ürünler</button>
+      <button class="atab" onclick="atab('pr',this)">🖼️ Profil</button>
+      <button class="atab" onclick="atab('q',this)">📱 QR Kod</button>
+    </div>
+
+    <div class="abody on" id="at-p">
+      <div class="astats">
+        <div class="astat"><div class="astat-n" id="as-t">0</div><div class="astat-l">Ürün</div></div>
+        <div class="astat"><div class="astat-n" id="as-c">0</div><div class="astat-l">Kategori</div></div>
+        <div class="astat"><div class="astat-n" id="as-a">₺0</div><div class="astat-l">Ort. Fiyat</div></div>
+      </div>
+      <div class="asec">
+        <div class="asec-h">
+          <div class="asec-t">Ürün Listesi</div>
+          <button class="btn-add" onclick="addProductRow()">+ Ekle</button>
+        </div>
+        <div id="alist"></div>
+      </div>
+      <div class="save-bar hidden" id="save-bar">
+        <span class="save-bar-txt">⚠️ Kaydedilmemiş değişiklikler var</span>
+        <div class="save-bar-btns">
+          <button class="btn-cancel" onclick="cancelChanges()">✕ İptal</button>
+          <button class="btn-save" onclick="saveChanges()">💾 Kaydet & Yayınla</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="abody" id="at-pr">
+      <div class="prof-sec">
+        <div class="prof-t">🖼️ Profil Fotoğrafı</div>
+        <div class="prof-row">
+          <img class="prof-img" id="prof-prev" src="" alt="Mevcut" style="display:none">
+          <div id="prof-place" class="iup" style="flex:1" onclick="document.getElementById('pf-file').click()">
+            <div class="iup-ico">📷</div>
+            <div class="iup-txt">Fotoğraf seçin veya URL girin</div>
+          </div>
+        </div>
+        <div class="fg">
+          <label class="fl">veya URL ile</label>
+          <div style="display:flex;gap:7px">
+            <input type="text" class="fi" id="pu-inp" placeholder="https://...">
+            <button class="btn-gen" onclick="applyPU()">Önizle</button>
+          </div>
+        </div>
+        <button class="btn-p" onclick="saveProf()">💾 Kaydet & Uygula</button>
+        <input type="file" id="pf-file" accept="image/*" style="display:none" onchange="onProfFile(event)">
+      </div>
+    </div>
+
+    <div class="abody" id="at-q">
+      <div class="qrsec">
+        <div class="qr-t">📱 QR Kod Oluştur</div>
+        <div class="qr-s">Sitenin URL'sini girin, QR kodunu indirin.</div>
+        <div class="qr-url-r">
+          <input class="qr-inp" id="qr-url" placeholder="https://kullanici.github.io/balbadem-menu" value="https://kullanici.github.io/balbadem-menu">
+          <button class="btn-gen" onclick="mkQR()">Oluştur</button>
+        </div>
+        <div id="qrbox"></div>
+        <button class="btn-dl hidden" id="qr-dl" onclick="dlQR()">⬇️ PNG İndir</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-pf">
+    <div class="modal">
+      <h3 id="pft">Yeni Ürün</h3>
+      <label class="fl">İsim</label>
+      <input type="text" id="pf-n" class="fi">
+      <label class="fl">Açıklama</label>
+      <input type="text" id="pf-d" class="fi">
+      <label class="fl">Fiyat (₺)</label>
+      <input type="number" id="pf-p" class="fi">
+      <label class="fl">Kategori</label>
+      <select id="pf-c" class="fi">
+        <option value="waffle">🧇 Waffle</option>
+        <option value="kumpir">🥔 Kumpir</option>
+        <option value="tatli">🍫 Tatlı</option>
+        <option value="icecek">🥤 İçecek</option>
+        <option value="ozel">✨ Özel</option>
+      </select>
+      <label class="fl">Badge</label>
+      <input type="text" id="pf-b" class="fi" placeholder="örn: Yeni, Popüler">
+      <label class="fl">Resim URL</label>
+      <input type="text" id="pf-img" class="fi" placeholder="https://...">
+      <div style="display:flex;gap:8px;align-items:center;margin:8px 0">
+        <label style="font-weight:600">Öne Çıkar:</label>
+        <button type="button" id="pf-tog" onclick="togFeat()" style="padding:6px 12px;border:1px solid #ccc;background:#eee;border-radius:6px;cursor:pointer">Hayır</button>
+        <input type="hidden" id="pf-feat" value="false">
+      </div>
+      <div style="display:flex;gap:8px">
+        <img id="img-pv" style="width:80px;height:80px;object-fit:cover;border-radius:8px;background:#eee;display:none">
+        <div id="img-ph" style="width:80px;height:80px;display:flex;align-items:center;justify-content:center;background:#eee;border-radius:8px;color:#999">Önizleme yok</div>
+      </div>
+      <div style="margin-top:12px;text-align:right">
+        <button class="btn-gen" onclick="closePF()">İptal</button>
+        <button class="btn-p" style="width:auto;padding:10px 20px;margin-left:8px" onclick="addToStaging()">Ekle / Güncelle</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="login" id="login">
+    <h2>🛡️ Admin Girişi</h2>
+    <input type="text" id="lu" placeholder="Kullanıcı adı">
+    <input type="password" id="lp" placeholder="Şifre">
+    <button onclick="doLogin()">Giriş</button>
+    <p id="lerr" style="color:red;display:none">Hatalı giriş</p>
+  </div>
+
+  <div class="toast" id="toast"><span id="t-i"></span><span id="t-m"></span></div>
+
+  <script>
+    // === CREDENTIALS (SHA-256) ===
+    const _C = { u: '9732b240e5f1f4178bfa2e365e38dd3a1085b998bddff82c788aad9407d2e99c', h: 'd87cd6d0810b3115df80d22b4ae27b605cf2cb41bbd4a603bf4422bb0b1adc18' };
+
+    // === CONSTANTS ===
+    const SK='bb_v7', PK='bb_p1';
+    const CATS={hepsi:'Tüm',waffle:'Waffle',kumpir:'Kumpir',tatli:'Tatlı',icecek:'İçecek',ozel:'Özel'};
+    const FB={waffle:'linear-gradient(135deg,#F4C89A,#D4622A)',kumpir:'linear-gradient(135deg,#C8E6C9,#5A8A5A)',tatli:'linear-gradient(135deg,#F8BBD0,#E91E63)',icecek:'linear-gradient(135deg,#B3E5FC,#0288D1)',ozel:'linear-gradient(135deg,#E1BEE7,#7B1FA2)'};
+    const FE={waffle:'🧇',kumpir:'🥔',tatli:'🍫',icecek:'🥤',ozel:'✨'};
+    const DEF=[
+      {id:1,name:'Klasik Belçika Waffle',price:145,cat:'waffle',desc:'Geleneksel Belçika hamuru, tereyağı, ballı şurup, mevsim meyveleri',badge:'',featured:!1,img:'https://images.unsplash.com/photo-1562376552-0d160a2f238d?auto=format&fit=crop&w=400&h=310&q=80'},
+      {id:2,name:'Çikolata Aşkı & Çilek',price:185,cat:'waffle',desc:'Belçika çikolatası, taze çilek, krema, vişne sosu',badge:"Günün Waffle'ı",featured:!0,img:'https://images.unsplash.com/photo-1547805591-9deb8a640438?auto=format&fit=crop&w=400&h=310&q=80'},
+      {id:3,name:'Antep Fıstıklı Waffle',price:195,cat:'waffle',desc:'Antep fıstığı kreması, file fıstık, özel sos',badge:'🔥 Popüler',featured:!1,img:'https://images.unsplash.com/photo-1478145787956-7b64dc18e54b?auto=format&fit=crop&w=400&h=310&q=80'},
+      {id:4,name:'Meyve Şöleni Waffle',price:165,cat:'waffle',desc:'Muz, çilek, kivi, orman meyveleri',badge:'',featured:!1,img:'https://images.unsplash.com/photo-1504387432042-8aca549e4729?auto=format&fit=crop&w=400&h=310&q=80'},
+      {id:5,name:'Klasik Kumpir',price:130,cat:'kumpir',desc:'Büyük boy patates, tereyağı, kaşar peyniri',badge:'',featured:!1,img:'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=400&h=310&q=80'},
+      {id:6,name:'Süper Kumpir',price:160,cat:'kumpir',desc:'Kaşar, mısır, zeytin, mantar, sucuk',badge:'⭐ Çok Sevilen',featured:!1,img:'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=400&h=310&q=80'},
+      {id:7,name:'Sıcak Çikolata',price:65,cat:'icecek',desc:'Belçika sütlü çikolatası, tarçın, marshmallow',badge:'',featured:!1,img:'https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=400&h=310&q=80'},
+      {id:8,name:'Waffle & Dondurma',price:175,cat:'tatli',desc:'Sıcak waffle, dondurma, çikolata sosu, krema',badge:'🆕 Yeni',featured:!1,img:'https://images.unsplash.com/photo-1488900128323-21503983a07e?auto=format&fit=crop&w=400&h=310&q=80'}
+    ];
+
+    // === STATE ===
+    let P=[], staging=[], NI=200, EI=null, hasChanges=!1;
+
+    // === STORAGE ===
+    function ldP(){
+      try{
+        const s=localStorage.getItem(SK);
+        if(s){
+          const d=JSON.parse(s);
+          P=d.i||DEF;
+          NI=d.n||200;
+        }else{
+          P=JSON.parse(JSON.stringify(DEF));
+        }
+      }catch(e){
+        P=JSON.parse(JSON.stringify(DEF));
+      }
+      staging=JSON.parse(JSON.stringify(P));
+    }
+    function svP(){
+      localStorage.setItem(SK,JSON.stringify({i:P,n:NI}));
+      localStorage.setItem('bb_v',Date.now());
+    }
+
+    // === TOAST ===
+    function toast(ico,msg){
+      const t=document.getElementById('toast');
+      document.getElementById('t-i').textContent=ico;
+      document.getElementById('t-m').textContent=msg;
+      t.style.display='block';
+      setTimeout(()=>t.style.display='none',3e3);
+    }
+
+    // === AUTH ===
+    function doLogin(){
+      const u=document.getElementById('lu').value.trim(), p=document.getElementById('lp').value;
+      const enc=new TextEncoder();
+      crypto.subtle.digest('SHA-256',enc.encode(u)).then(uh=>crypto.subtle.digest('SHA-256',enc.encode(p)).then(ph=>{
+        const hex=b=>Array.from(new Uint8Array(b)).map(x=>x.toString(16).padStart(2,'0')).join('');
+        if(hex(uh)===_C.u && hex(ph)===_C.h){
+          document.getElementById('login').style.display='none';
+          document.getElementById('shell').style.display='block';
+          loadFromServer().then(()=>{
+            staging=JSON.parse(JSON.stringify(P));
+            atab('p',document.querySelector('.atab'));
+          });
+        }else{
+          document.getElementById('lerr').style.display='block';
+        }
+      }));
+    }
+
+    async function loadFromServer(){
+      try{
+        const r=await fetch('/.netlify/functions/products',{cache:'no-store'});
+        if(r.ok){
+          const data=await r.json();
+          if(Array.isArray(data)&&data.length){
+            P=data;
+            svP();
+          }
+        }
+      }catch(e){
+        console.log('Server products API not available, using localStorage');
+      }
+    }
+
+    // === ADMIN TABS ===
+    function atab(n,el){
+      document.querySelectorAll('.atab').forEach(t=>t.classList.remove('on'));
+      el.classList.add('on');
+      document.querySelectorAll('.abody').forEach(d=>d.classList.remove('on'));
+      document.getElementById('at-'+n).classList.add('on');
+    }
+
+    // === RENDER ADMIN ===
+    function renderAdmin(){
+      document.getElementById('as-t').textContent=staging.length;
+      document.getElementById('as-c').textContent=new Set(staging.map(p=>p.cat)).size;
+      const avg=staging.length?Math.round(staging.reduce((a,p)=>a+p.price,0)/staging.length):0;
+      document.getElementById('as-a').textContent='₺'+avg;
+      const list=document.getElementById('alist');
+      if(!staging.length){ list.innerHTML='<div style="padding:12px;color:#666">Henüz ürün yok.</div>'; return; }
+      list.innerHTML=staging.map((p,idx)=>(`
+        <div class="aitem" draggable="true" data-id="${p.id}" data-idx="${idx}"
+             ondragstart="dStart(event,${idx})"
+             ondragover="dOver(event)"
+             ondrop="dDrop(event,${idx})"
+             ondragend="dEnd()">
+          <span class="aitem-drag" title="Sürükle">⠿</span>
+          <div class="aitem-img">${p.img?`<img src="${p.img}" alt="${p.name}" onerror="this.parentElement.textContent='${FE[p.cat]||'🍽️'}'">`:FE[p.cat]||'🍽️'}</div>
+          <div style="flex:1;min-width:0">
+            <div class="aitem-n">${p.name}${p.featured?' ⭐':''}</div>
+            <div class="aitem-s">${CATS[p.cat]||p.cat}${p.badge?' · '+p.badge:''}</div>
+          </div>
+          <div class="aitem-p">₺${p.price}</div>
+          <div class="aacts">
+            <button class="ibtn e" onclick="openPF(${p.id})">✏️</button>
+            <button class="ibtn d" onclick="delPStaging(${p.id})">🗑</button>
+          </div>
+        </div>
+      `)).join('');
+    }
+
+    let dragIdx=null;
+    function dStart(e,idx){dragIdx=idx;e.currentTarget.classList.add('dragging');e.dataTransfer.effectAllowed='move';}
+    function dOver(e){e.preventDefault();e.dataTransfer.dropEffect='move';document.querySelectorAll('.aitem').forEach(el=>el.classList.remove('drag-over'));e.currentTarget.classList.add('drag-over');}
+    function dDrop(e,toIdx){
+      e.preventDefault();
+      if(dragIdx===null||dragIdx===toIdx)return;
+      const item=staging.splice(dragIdx,1)[0];
+      staging.splice(toIdx,0,item);
+      markChanged();
+      renderAdmin();
+    }
+    function dEnd(){document.querySelectorAll('.aitem').forEach(el=>{el.classList.remove('dragging');el.classList.remove('drag-over');});dragIdx=null;}
+
+    // === PRODUCT FORM ===
+    function updateStaging(idx,field,value){ staging[idx][field]=value; markChanged(); }
+
+    function addProductRow(){
+      staging.push({id:Date.now(),name:'',price:0,cat:'waffle',desc:'',img:'',badge:'',featured:!1});
+      renderAdmin();
+      markChanged();
+    }
+
+    function openPF(id){
+      EI=id||null;
+      document.getElementById('ov-pf').classList.add('open');
+      const p=id?staging.find(x=>x.id===id):null;
+      document.getElementById('pft').textContent=p?'Ürünü Düzenle':'Yeni Ürün';
+      document.getElementById('pf-n').value=p?.name||'';
+      document.getElementById('pf-d').value=p?.desc||'';
+      document.getElementById('pf-p').value=p?.price||'';
+      document.getElementById('pf-c').value=p?.cat||'waffle';
+      document.getElementById('pf-b').value=p?.badge||'';
+      document.getElementById('pf-img').value=p?.img||'';
+      setFeatUI(p?.featured||!1);
+      if(p?.img)showPv(p.img);else rstPv();
+    }
+
+    function closePF(){document.getElementById('ov-pf').classList.remove('open');EI=null;}
+
+    function addToStaging(){
+      const name=document.getElementById('pf-n').value.trim();
+      const price=Number(document.getElementById('pf-p').value);
+      if(!name)return toast('⚠️','Ürün adı zorunlu');
+      if(!price||price<=0)return toast('⚠️','Geçerli fiyat girin');
+      const ps=document.getElementById('img-pv').src;
+      const iu=document.getElementById('pf-img').value.trim();
+      const img=iu||(ps&&!ps.includes('svg')&&!ps.includes('data:image/svg')?ps:'');
+      const entry={
+        id:EI||++NI,
+        name,
+        price,
+        img,
+        desc:document.getElementById('pf-d').value.trim(),
+        cat:document.getElementById('pf-c').value,
+        badge:document.getElementById('pf-b').value.trim(),
+        featured:document.getElementById('pf-feat').value==='true'
+      };
+      if(EI){
+        const i=staging.findIndex(p=>p.id===EI);
+        if(i!==-1)staging[i]=entry;
+      }else{
+        staging.push(entry);
+      }
+      markChanged();
+      closePF();
+      renderAdmin();
+      toast('📋',EI?'Güncellendi — kaydetmeyi unutmayın!':'Listeye eklendi — kaydetmeyi unutmayın!');
+    }
+
+    function delPStaging(id){
+      if(!confirm('Bu ürünü listeden kaldırmak istediğinize emin misiniz?'))return;
+      staging=staging.filter(p=>p.id!==id);
+      markChanged();
+      renderAdmin();
+      toast('🗑','Silindi — kaydetmeyi unutmayın');
+    }
+
+    // === IMAGE PREVIEW ===
+    function onProfFile(e){
+      const f=e.target.files[0]; if(!f) return;
+      const r=new FileReader();
+      r.onload=ev=>{ document.getElementById('prof-prev').src=ev.target.result; document.getElementById('prof-prev').style.display='block'; };
+      r.readAsDataURL(f);
+    }
+
+    function applyPU(){
+      const u=document.getElementById('pu-inp').value.trim();
+      if(u){ document.getElementById('prof-prev').src=u; document.getElementById('prof-prev').style.display='block'; }
+    }
+
+    function saveProf(){
+      const img=document.getElementById('prof-prev').src;
+      localStorage.setItem(PK,img);
+      toast('✅','Profil güncellendi');
+    }
+
+    // === FEATURE TOGGLE ===
+    function togFeat(){ setFeatUI(document.getElementById('pf-feat').value!=='true'); }
+    function setFeatUI(v){
+      document.getElementById('pf-feat').value=v?'true':'false';
+      const btn=document.getElementById('pf-tog');
+      btn.textContent=v?'Evet ⭐':'Hayır';
+      btn.style.background=v?'#5A8A5A':'#eee';
+      btn.style.color=v?'#fff':'#666';
+    }
+
+    // === QR CODE ===
+    var _qrCanvas=null,_qrUrl='';
+    function mkQR(){
+      var url=(document.getElementById('qr-url').value||'').trim();
+      if(!url){ toast('⚠️','Bir URL girin'); return; }
+      _qrUrl=url;
+      var box=document.getElementById('qrbox');
+      box.innerHTML='';
+      var canvas=document.createElement('canvas');
+      var SIZE=240;
+      canvas.width=SIZE;canvas.height=SIZE;canvas.style.cssText='border-radius:12px;border:8px solid #F5E8D5;display:block;';
+      box.appendChild(canvas);
+      _qrCanvas=canvas;
+      try{
+        var matrix=qrGenerate(url);
+        qrDraw(canvas,matrix,SIZE);
+        document.getElementById('qr-dl').classList.remove('hidden');
+        toast('✅','QR oluşturuldu! PNG olarak indirebilirsiniz.');
+      }catch(e){
+        box.innerHTML='<div style="padding:20px;color:#C0392B;font-size:13px;font-weight:700;">⚠️ '+e.message+'</div>';
+        console.error(e);
+      }
+    }
+
+    function dlQR(){
+      if(!_qrCanvas){ toast('⚠️','Önce QR oluşturun'); return; }
+      var a=document.createElement('a');
+      a.href=_qrCanvas.toDataURL('image/png');
+      a.download='balbadem-qr.png';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    // --- QR generator (full version) ---
+    function qrDraw(canvas,mat,sz){
+      var n=mat.length;
+      var ctx=canvas.getContext('2d');
+      var cel=Math.floor((sz-8)/n);
+      var off=Math.floor((sz-cel*n)/2);
+      ctx.fillStyle='#FDF6ED';
+      ctx.fillRect(0,0,sz,sz);
+      ctx.fillStyle='#2C1A0E';
+      for(var r=0;r<n;r++) for(var cc=0;cc<n;cc++) if(mat[r][cc]===1) ctx.fillRect(off+cc*cel,off+r*cel,cel,cel);
+    }
+    function qrGenerate(text){
+      var data=[], enc=new TextEncoder().encode(text);
+      for(var i=0;i<enc.length;i++) data.push(enc[i]);
+      var VT=[[1,16,10,21],[2,28,16,25],[3,44,26,29],[4,64,36,33],[5,86,48,37],[6,108,64,41],[7,124,72,45],[8,154,88,49],[9,182,110,53],[10,216,130,57]];
+      var ver=null,dataBytes,ecBytes,dim;
+      for(var i=0;i<VT.length;i++){ if(data.length<=VT[i][1]-2){ ver=VT[i][0]; dataBytes=VT[i][1]; ecBytes=VT[i][2]; dim=VT[i][3]; break; } }
+      if(!ver) throw new Error('URL çok uzun (max ~200 karakter)');
+      var GF_EXP=[], GF_LOG=new Array(256).fill(0);
+      (function(){
+        var x=1;
+        for(var i=0;i<256;i++){
+          GF_EXP.push(x);
+          if(i<255) GF_LOG[x]=i;
+          x=x*2; if(x>=256) x^=285;
+        }
+        GF_EXP=GF_EXP.concat(GF_EXP);
+      })();
+      function gfMul(a,b){ if(a===0||b===0) return 0; return GF_EXP[(GF_LOG[a]+GF_LOG[b])%255]; }
+      function gfPoly(n){ var p=[1]; for(var i=0;i<n;i++){ var q=[1,GF_EXP[i]]; var r=new Array(p.length+1).fill(0); for(var j=0;j<p.length;j++) for(var k=0;k<q.length;k++) r[j+k]^=gfMul(p[j],q[k]); p=r; } return p; }
+      function rsEc(msg,n){ var gen=gfPoly(n); var rem=msg.concat(new Array(n).fill(0)); for(var i=0;i<msg.length;i++){ var c=rem[i]; if(c!==0) for(var j=0;j<gen.length;j++) rem[i+j]^=gfMul(gen[j],c); } return rem.slice(msg.length); }
+
+      var bits=[];
+      function pb(v,n){ for(var i=n-1;i>=0;i--) bits.push((v>>i)&1); }
+      pb(4,4);
+      pb(data.length,8);
+      for(var i=0;i<data.length;i++) pb(data[i],8);
+      for(var i=0;i<4;i++) bits.push(0);
+      while(bits.length%8) bits.push(0);
+      var cw=[];
+      for(var i=0;i<bits.length;i+=8){
+        var b=0;
+        for(var j=0;j<8;j++) b=(b<<1)|bits[i+j];
+        cw.push(b);
+      }
+      var pad=[0xEC,0x11], pi=0;
+      while(cw.length<dataBytes) cw.push(pad[pi++%2]);
+      var ec=rsEc(cw,ecBytes);
+      var all=cw.concat(ec);
+
+      var m=[], rsv=[];
+      for(var i=0;i<dim;i++){ m.push(new Array(dim).fill(-1)); rsv.push(new Array(dim).fill(!1)); }
+      function set(r,c,v){ if(r<0||r>=dim||c<0||c>=dim) return; m[r][c]=v?1:0; rsv[r][c]=!0; }
+      function finder(tr,tc){
+        for(var r=0;r<7;r++) for(var c=0;c<7;c++) set(tr+r,tc+c,(r===0||r===6||c===0||c===6||(r>=2&&r<=4&&c>=2&&c<=4))?1:0);
+        for(var i=-1;i<=7;i++){ set(tr-1,tc+i,0); set(tr+7,tc+i,0); set(tr+i,tc-1,0); set(tr+i,tc+7,0); }
+      }
+      finder(0,0); finder(0,dim-7); finder(dim-7,0);
+      for(var i=8;i<dim-8;i++){ set(6,i,i%2===0?1:0); set(i,6,i%2===0?1:0); }
+      set(4*ver+9,8,1);
+      var APT={2:[6,18],3:[6,22],4:[6,26],5:[6,30],6:[6,34],7:[6,22,38],8:[6,24,42],9:[6,26,46],10:[6,28,50]};
+      if(APT[ver]){
+        var pts=APT[ver];
+        for(var i=0;i<pts.length;i++) for(var j=0;j<pts.length;j++){
+          var ar=pts[i], ac=pts[j];
+          if(rsv[ar][ac]) continue;
+          for(var dr=-2;dr<=2;dr++) for(var dc=-2;dc<=2;dc++) set(ar+dr,ac+dc,(Math.abs(dr)===2||Math.abs(dc)===2||(!dr&&!dc))?1:0);
+        }
+      }
+      var FP1=[[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+      var FP2=[[dim-1,8],[dim-2,8],[dim-3,8],[dim-4,8],[dim-5,8],[dim-6,8],[dim-7,8],[8,dim-8],[8,dim-7],[8,dim-6],[8,dim-5],[8,dim-4],[8,dim-3],[8,dim-2],[8,dim-1]];
+      FP1.forEach(function(p){ if(m[p[0]][p[1]]===-1){ m[p[0]][p[1]]=0; rsv[p[0]][p[1]]=!0; }});
+      FP2.forEach(function(p){ if(m[p[0]][p[1]]===-1){ m[p[0]][p[1]]=0; rsv[p[0]][p[1]]=!0; }});
+
+      var allBits=[];
+      all.forEach(function(b){ for(var j=7;j>=0;j--) allBits.push((b>>j)&1); });
+      var bi=0, goUp=!0;
+      for(var col=dim-1;col>=0;col-=2){
+        if(col===6) col=5;
+        for(var row=0;row<dim;row++){
+          var rr=goUp?(dim-1-row):row;
+          for(var dc=0;dc<2;dc++){
+            var cc=col-dc;
+            if(cc<0||cc>=dim) continue;
+            if(!rsv[rr][cc]&&bi<allBits.length){
+              var bit=allBits[bi++];
+              var mask=((rr+cc)%2===0)?1:0;
+              m[rr][cc]=bit^mask;
+              rsv[rr][cc]=!0;
+            }
+          }
+        }
+        goUp=!goUp;
+      }
+      for(var r=0;r<dim;r++) for(var cc=0;cc<dim;cc++) if(m[r][cc]===-1) m[r][cc]=0;
+      var fmtData=(1<<3)|0;
+      var rem=fmtData;
+      for(var i=0;i<10;i++) rem=(rem<<1)^((rem>>9)?0x537:0);
+      var fmtWord=((fmtData<<10)|rem)^0x5412;
+      for(var i=0;i<15;i++){
+        var bit=(fmtWord>>(14-i))&1;
+        var p1=FP1[i], p2=FP2[i];
+        m[p1[0]][p1[1]]=bit; m[p2[0]][p2[1]]=bit;
+      }
+      return m;
+    }
+
+    // === SAVE ===
+    async function saveChanges(){
+      var btn=document.getElementById('btn-save');
+      if(btn){btn.disabled=!0;btn.textContent='⏳ Kaydediliyor...';}
+      try{
+        var r=await fetch('/.netlify/functions/save-menu',{
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({token:'balbadem_netlify_2024',products:staging})
+        });
+        if(!r.ok) throw new Error(await r.text());
+        P=JSON.parse(JSON.stringify(staging));
+        svP();
+        hasChanges=!1;
+        document.getElementById('save-bar').classList.add('hidden');
+        toast('✅','Kaydedildi!');
+      }catch(e){
+        toast('⚠️','Hata: '+e.message);
+      }finally{
+        if(btn){btn.disabled=!1;btn.textContent='💾 Kaydet & Yayınla';}
+      }
+    }
+
+    function cancelChanges(){ staging=JSON.parse(JSON.stringify(P)); hasChanges=!1; document.getElementById('save-bar').classList.add('hidden'); renderAdmin(); toast('↩️','Değişiklikler iptal edildi'); }
+    function markChanged(){ hasChanges=!0; document.getElementById('save-bar').classList.remove('hidden'); }
+
+    // === LOGOUT / BACK ===
+    function doLogout(){
+      if(hasChanges&&!confirm('Kaydedilmemiş değişiklikler var. Çıkmak istediğinize emin misiniz?')) return;
+      document.getElementById('shell').style.display='none';
+      document.getElementById('login').style.display='block';
+    }
+    function backToSite(){
+      if(hasChanges&&!confirm('Kaydedilmemiş değişiklikler var. Siteye dönmek istediğinize emin misiniz?')) return;
+      window.location.href='/';
+    }
+
+    // === INIT ===
+    ldP();
+  </script>
+</body>
+</html>
