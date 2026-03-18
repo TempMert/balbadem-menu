@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "name": "Klasik Belçika Waffle",
+    "price": 120,
+    "desc": "Homot belçika waffle, taze çilek, vanilya krema",
+    "category": "waffle",
+    "image": "https://images.unsplash.com/photo-1562376552-0d160a2f238d?w=400",
+    "featured": false
+  },
+  {
+    "id": 2,
+    "name": "Çikolata Aşkı & Çilek",
+    "price": 185,
+    "desc": "Belçika çikolatası, taze çilek, fıstık ezmesi",
+    "category": "waffle",
+    "image": "https://images.unsplash.com/photo-1562376552-0d160a2f238d?w=400",
+    "featured": true
+  }
+]

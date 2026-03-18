@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="OpenClaw Agency – Organization Chart">
+  <title>Organization Chart – OpenClaw Agency</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="bg-grid"></div>
+
+  <div class="container">
+    <header class="header">
+      <div>
+        <h1>Organization Chart</h1>
+        <p class="subtitle">OpenClaw Agency – Operational Structure</p>
+        <p class="meta">Live from config files</p>
+      </div>
+      <div class="controls">
+        <button id="expand-all" class="btn-icon" aria-label="Expand all">Expand All</button>
+        <button id="collapse-all" class="btn-icon" aria-label="Collapse all">Collapse All</button>
+        <button id="theme-toggle" class="btn-icon" aria-label="Toggle theme">🌓</button>
+      </div>
+    </header>
+
+    <main class="org-tree" role="tree" aria-label="Organizational hierarchy" tabindex="0">
+
+      <article class="node ceo" data-level="1" role="treeitem" aria-level="1" aria-posinset="1" aria-setsize="9" tabindex="0">
+        <div class="connector bottom">
+          <svg viewBox="0 0 100 60" aria-hidden="true"><path class="line" d="M50 0 L50 60"/><circle class="dot" cx="50" cy="60" r="4"/></svg>
+        </div>
+        <div class="node-avatar">M</div>
+        <div class="node-content">
+          <h2>Mertko</h2>
+          <p class="role">CEO</p>
+          <p class="desc">Founder & Visionary</p>
+        </div>
+      </article>
+
+      <article class="node manager" data-level="2" role="treeitem" aria-level="2" aria-posinset="1" aria-setsize="8" tabindex="-1">
+        <div class="node-avatar">L</div>
+        <div class="node-content">
+          <h2>Lea</h2>
+          <p class="role">Manager</p>
+          <p class="desc">Day-to-day oversight, agent coordination, delivery</p>
+        </div>
+        <svg class="connector" viewBox="0 0 100 60" aria-hidden="true"><path class="line" d="M50 0 L50 60"/><circle class="dot" cx="50" cy="60" r="4"/></svg>
+      </article>
+
+      <article class="node agent security-engineer" data-level="3" role="treeitem" aria-level="3" aria-posinset="1" aria-setsize="8" tabindex="-1">
+        <div class="node-avatar">🛡️</div>
+        <div class="node-content">
+          <h3>Security Engineer</h3>
+          <p class="role">security-engineer</p>
+          <p class="desc">Audits, secure code review, vulnerability assessment</p>
+        </div>
+        <svg class="connector" viewBox="0 0 100 60" aria-hidden="true"><path class="line" d="M50 0 L50 60"/><circle class="dot" cx="50" cy="60" r="4"/></svg>
+      </article>
+
+      <article class="node agent frontend-developer" data-level="3" role="treeitem" aria-level="3" aria-posinset="2" aria-setsize="8" tabindex="-1">
+        <div class="node-avatar">🎨</div>
+        <div class="node-content">
+          <h3>Frontend Developer</h3>
+          <p class="role">frontend-developer</p>
+          <p class="desc">React, Vue, UI implementation, performance</p>
+        </div>
+        <svg class="connector" viewBox="0 0 100 60" aria-hidden="true"><path class="line" d="M50 0 L50 60"/><circle class="dot" cx="50" cy="60" r="4"/></svg>
+      </article>
+
+      <article class="node agent backend-architect" data-level="3" role="treeitem" aria-level="3" aria-posinset="3" aria-setsize="8" tabindex="-1">
+        <div class="node-avatar">🏗️</div>
+        <div class="node-content">
+          <h3>Backend Architect</h3>
+          <p class="role">backend-architect</p>
+          <p class="desc">API design, database architecture, scalability</p>
+        </div>
+        <svg class="connector" viewBox="0 0 100 60" aria-hidden="true"><path class="line" d="M50 0 L50 60"/><circle class="dot" cx="50" cy="60" r="4"/></svg>
+      </article>
+
+      <article class="node agent sre-site-reliability-engineer" data-level="3" role="treeitem" aria-level="3" aria-posinset="4" aria-setsize="8" tabindex="-1">
+        <div class="node-avatar">⚡</div>
+        <div class="node-content">
+          <h3>SRE</h3>
+          <p class="role">sre-site-reliability-engineer</p>
+          <p class="desc">SLOs, observability, reliability</p>
+        </div>
+        <svg class="connector" viewBox="0 0 100 60" aria-hidden="true"><path class="line" d="M50 0 L50 60"/><circle class="dot" cx="50" cy="60" r="4"/></svg>
+      </article>
+
+      <article class="node agent devops-automator" data-level="3" role="treeitem" aria-level="3" aria-posinset="5" aria-setsize="8" tabindex="-1">
+        <div class="node-avatar">🚀</div>
+        <div class="node-content">
+          <h3>DevOps Automator</h3>
+          <p class="role">devops-automator</p>
+          <p class="desc">CI/CD pipelines, infrastructure as code</p>
+        </div>
+        <svg class="connector" viewBox="0 0 100 60" aria-hidden="true"><path class="line" d="M50 0 L50 60"/><circle class="dot" cx="50" cy="60" r="4"/></svg>
+      </article>
+
+      <article class="node agent technical-writer" data-level="3" role="treeitem" aria-level="3" aria-posinset="6" aria-setsize="8" tabindex="-1">
+        <div class="node-avatar">📚</div>
+        <div class="node-content">
+          <h3>Technical Writer</h3>
+          <p class="role">technical-writer</p>
+          <p class="desc">Documentation, API reference, tutorials</p>
+        </div>
+        <svg class="connector" viewBox="0 0 100 60" aria-hidden="true"><path class="line" d="M50 0 L50 60"/><circle class="dot" cx="50" cy="60" r="4"/></svg>
+      </article>
+
+      <article class="node agent qa-engineer" data-level="3" role="treeitem" aria-level="3" aria-posinset="7" aria-setsize="8" tabindex="-1">
+        <div class="node-avatar">🔍</div>
+        <div class="node-content">
+          <h3>QA Engineer</h3>
+          <p class="role">qa-engineer</p>
+          <p class="desc">Test planning, automation, quality gates</p>
+        </div>
+        <svg class="connector" viewBox="0 0 100 60" aria-hidden="true"><path class="line" d="M50 0 L50 60"/><circle class="dot" cx="50" cy="60" r="4"/></svg>
+      </article>
+
+      <article class="node agent reality-checker" data-level="3" role="treeitem" aria-level="3" aria-posinset="8" aria-setsize="8" tabindex="-1">
+        <div class="node-avatar">✅</div>
+        <div class="node-content">
+          <h3>Reality Checker</h3>
+          <p class="role">reality-checker</p>
+          <p class="desc">Production readiness, quality certification</p>
+        </div>
+      </article>
+
+    </main>
+
+    <footer class="footer">
+      <p>&copy; 2026 OpenClaw Agency. Built with ❤️ by Lea.</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
